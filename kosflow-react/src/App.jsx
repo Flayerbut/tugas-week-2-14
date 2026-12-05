@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Header from "./components/Header";
 import FormPengeluaran from "./components/FormPengeluaran";
@@ -10,7 +10,21 @@ import "./App.css";
 function App() {
   const [pemasukan] = useState(2500000);
 
-  const [pengeluaran, setPengeluaran] = useState([]);
+  const [pengeluaran, setPengeluaran] = useState(() => {
+    try {
+      const dataTersimpan = localStorage.getItem("kosflow-pengeluaran");
+      return dataTersimpan ? JSON.parse(dataTersimpan) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(
+      "kosflow-pengeluaran",
+      JSON.stringify(pengeluaran)
+    );
+  }, [pengeluaran]);
 
   const [form, setForm] = useState({
     tanggal: "",
