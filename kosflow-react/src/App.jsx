@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import FormPengeluaran from "./components/FormPengeluaran";
 import RingkasanKeuangan from "./components/RingkasanKeuangan";
 import DaftarPengeluaran from "./components/DaftarPengeluaran";
+import RekomendasiKos from "./components/RekomendasiKos";
 
 import "./App.css";
 
@@ -93,6 +94,9 @@ function App() {
           pengeluaran={pengeluaran}
           onHapus={hapusPengeluaran}
         />
+
+        <RekomendasiKos />
+
       </main>
 
       <footer className="footer">
